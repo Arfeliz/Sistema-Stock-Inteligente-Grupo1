@@ -107,8 +107,12 @@ Creadas por `setup.sql`:
 
 | Rol | Operator ID | Contraseña |
 |-----|-------------|------------|
-| Administrador | `ADMIN001` | `admin123` |
-| Operador | `OP001` | `op123` |
+| Administrador | `admin` | `admin123` |
+| Operador | `OP-001` | `op1234` |
+| Operador | `OP-002` | `op1234` |
+| Viewer | `OP-003` | `op1234` |
+
+> `OP-004` está marcado como **inactivo** en el seed — no puede iniciar sesión.
 
 ---
 
