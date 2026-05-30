@@ -38,7 +38,7 @@ function stockBadge(actual: number, minimo: number) {
 }
 
 const ProductosPage: React.FC = () => {
-  const { productos, getStockActual, addProducto, updateProducto, deleteProducto } = useStockContext();
+  const { productos, getStockActual, addProducto, updateProducto, deleteProducto, loading, apiError } = useStockContext();
   const [search, setSearch] = useState('');
 
   // Formulario crear / editar
@@ -126,6 +126,22 @@ const ProductosPage: React.FC = () => {
 
   return (
     <div className="p-4 sm:p-6">
+      {/* Loading */}
+      {loading && (
+        <div className="flex items-center justify-center py-16 text-slate-400 text-sm gap-3">
+          <span className="material-symbols-outlined animate-spin" style={{ fontSize: '20px' }}>progress_activity</span>
+          Cargando productos...
+        </div>
+      )}
+      {/* API Error */}
+      {!loading && apiError && (
+        <div className="mb-4 flex items-center gap-3 px-4 py-3 bg-rose-950/40 border border-rose-700/40 rounded-lg text-rose-400 text-sm">
+          <span className="material-symbols-outlined flex-shrink-0" style={{ fontSize: '18px' }}>error</span>
+          <span>Error al cargar datos: <strong>{apiError}</strong></span>
+        </div>
+      )}
+      {!loading && (
+      <>
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
@@ -467,6 +483,8 @@ const ProductosPage: React.FC = () => {
             </div>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

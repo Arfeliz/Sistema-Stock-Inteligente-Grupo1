@@ -18,7 +18,6 @@ import PerfilPage from './pages/PerfilPage';
 const App: React.FC = () => {
   return (
     <AuthProvider>
-      <StockProvider>
         <ErrorBoundary>
         <BrowserRouter>
           <Routes>
@@ -29,7 +28,9 @@ const App: React.FC = () => {
               path="/dashboard"
               element={
                 <ProtectedRoute>
-                  <DashboardLayout />
+                  <StockProvider>
+                    <DashboardLayout />
+                  </StockProvider>
                 </ProtectedRoute>
               }
             >
@@ -43,7 +44,8 @@ const App: React.FC = () => {
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
         </BrowserRouter>
-      </ErrorBoundary>      </StockProvider>    </AuthProvider>
+      </ErrorBoundary>
+    </AuthProvider>
   );
 };
 
